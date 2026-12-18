@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опрос</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh; /* Занимает всю высоту экрана */
+            display: flex;
+            justify-content: center; /* Центрирование по горизонтали */
+            align-items: center; /* Центрирование по вертикали */
+            background-color: #232357; /* Тёмно-синий цвет фона */
+            color: white; /* Белый цвет текста для контраста */
+        }
+        .question {
+            display: none; /* Скрываем все вопросы по умолчанию */
+            text-align: center; /* Центрируем текст и кнопки внутри блока */
+            padding: 20px;
+        }
+        .active {
+            display: block; /* Показываем только активный вопрос */
+        }
+        h2 {
+            margin-bottom: 30px;
+        }
+        button {
+            margin: 0 10px;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            background-color: #f0f0f0;
+            border: 2px solid #ffffff;
+            border-radius: 6px;
+            color: #00008B;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background-color: #ffffff;
+            transform: scale(1.05); /* Лёгкое увеличение при наведении */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Вопрос 1 -->
+    <div id="q1" class="question active">
+        <h2>Вы хотите научится кодить?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="showNext('q1', 'q2')">Нет</button>
+    </div>
+
+    <!-- Вопрос 2 -->
+    <div id="q2" class="question">
+        <h2>Вы адекватный?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="showNext('q2', 'q3')">Нет</button>
+    </div>
+
+    <!-- Вопрос 3 -->
+    <div id="q3" class="question">
+        <h2>Вы хотите стать адекватным?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="alert('😂')">Нет</button>
+    </div>
+
+    <script>
+        function showNext(currentId, nextId) {
+            // Скрываем текущий вопрос
+            document.getElementById(currentId).classList.remove('active');
+            // Показываем следующий вопрос
+            document.getElementById(nextId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
