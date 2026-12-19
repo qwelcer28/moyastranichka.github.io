@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Опрос</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #232357;
+            color: white;
+        }
+        .question {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .active {
+            display: block;
+        }
+        h2 {
+            margin-bottom: 30px;
+        }
+        button {
+            margin: 0 10px;
+            padding: 12px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            background-color: #f0f0f0;
+            border: 2px solid #ffffff;
+            border-radius: 6px;
+            color: #00008B;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        button:hover {
+            background-color: #ffffff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="q1" class="question active">
+        <h2>Вы хотите научится кодить?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="showNext('q1', 'q2')">Нет</button>
+    </div>
+
+    <div id="q2" class="question">
+        <h2>Вы адекватный?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="showNext('q2', 'q3')">Нет</button>
+    </div>
+
+    <div id="q3" class="question">
+        <h2>Вы хотите стать адекватным?</h2>
+        <button onclick="window.location.href='https://qwelcer28.github.io/ITsbornik.github.io/'">Да</button>
+        <button onclick="alert('😂')">Нет</button>
+    </div>
+
+    <script>
+        function showNext(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
